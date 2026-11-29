@@ -28,12 +28,12 @@ README.en.md             English README
 ```sh
 adb reboot bootloader
 fastboot devices
-fastboot --disable-verification flash vbmeta_a vbmeta_stock.img
+fastboot --disable-verification flash vbmeta_a vbmeta.img
 fastboot flash vendor_boot_a dec122.img
 fastboot reboot recovery
 ```
 
-- `vbmeta_stock.img` 取自原厂刷机包；第一次安装（或恢复校验）时用它关闭 vendor_boot 校验。之前已经按本页刷过、校验仍关闭时，只刷 `vendor_boot_a` 即可。
+- `vbmeta.img` 取自原厂刷机包；第一次安装（或恢复校验）时用它关闭 vendor_boot 校验。之前已经按本页刷过、校验仍关闭时，只刷 `vendor_boot_a` 即可。
 - 不要刷 Release 的 zip，也不要把镜像写到槽 b。
 
 ### 从源码构建的镜像
@@ -46,7 +46,7 @@ fastboot reboot recovery
 
 ```sh
 fastboot flash vendor_boot_a vendor_boot_stock.img
-fastboot flash vbmeta_a vbmeta_stock.img
+fastboot flash vbmeta_a vbmeta.img
 ```
 
 必要时用 SP Flash Tool + 原厂完整包恢复（Download Only，勿 Format All）。`misc` 分区若残留 `boot-recovery`，可刷入 512 KiB 全零镜像清除。

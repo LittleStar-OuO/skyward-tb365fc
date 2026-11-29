@@ -28,12 +28,12 @@ Prerequisites: the bootloader is unlocked; only **slot a** is used (the factory 
 ```sh
 adb reboot bootloader
 fastboot devices
-fastboot --disable-verification flash vbmeta_a vbmeta_stock.img
+fastboot --disable-verification flash vbmeta_a vbmeta.img
 fastboot flash vendor_boot_a dec122.img
 fastboot reboot recovery
 ```
 
-- `vbmeta_stock.img` comes from the stock firmware package. Use it the first time (or to restore verification) to disable vendor_boot verification. If this page was already followed and verification is still off, flashing `vendor_boot_a` alone is enough.
+- `vbmeta.img` comes from the stock firmware package. Use it the first time (or to restore verification) to disable vendor_boot verification. If this page was already followed and verification is still off, flashing `vendor_boot_a` alone is enough.
 - Do not flash the Release zip, and do not write the image to slot b.
 
 ### From a source build
@@ -46,7 +46,7 @@ Roll back with:
 
 ```sh
 fastboot flash vendor_boot_a vendor_boot_stock.img
-fastboot flash vbmeta_a vbmeta_stock.img
+fastboot flash vbmeta_a vbmeta.img
 ```
 
 SP Flash Tool with the full stock package (Download Only, never Format All) is the last resort. If `misc` still holds `boot-recovery`, flash 512 KiB of zeros there.
